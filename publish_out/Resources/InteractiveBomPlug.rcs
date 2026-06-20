@@ -1,0 +1,20 @@
+PL
+    InteractiveBomPlug:InteractiveBomRun
+	Command='InteractiveBomPlug:InteractiveBomRun'
+	Caption='Interactive Html BOM'
+	Image='IBomIcon.bmp'
+	Shortcut1=''
+	Shortcut2=''
+	Params=''
+	Description='Generate interactive HTML BOM from PCB'
+End
+
+Insertion _User1 TargetID='MNPCB_File' RefID0='PcbDoc_File'
+    Link _User2 PLID='InteractiveBomPlug:InteractiveBomRun'      End
+End
+Insertion _User3 TargetID='MNPCB_Tools10' RefID0='PcbDoc_Tools'
+    Link _User4 PLID='InteractiveBomPlug:InteractiveBomRun'      End
+End
+Insertion _User5 TargetID='MNPCBMenu' InsertType='After' RefID0='MNPCB_Help10'
+    Link _User6 PLID='InteractiveBomPlug:InteractiveBomRun'      End
+End

@@ -1,0 +1,36 @@
+PL
+    InteractiveBomPlug:InteractiveBomRun
+        Command='InteractiveBomPlug:InteractiveBomRun'
+        Caption='Generate Interactive Html BOM...'
+        Image='IBomIcon.bmp'
+        ShortCut1=''
+        ShortCut2=''
+        Params=''
+        Description='Generate InteractiveHtmlBom (ibom.html) from current PCB document'
+End
+
+PL
+    InteractiveBomPlug:RunSep
+        Caption=''
+        Image=''
+        ShortCut1=''
+        ShortCut2=''
+        Params=''
+        Description=''
+End
+
+// PCB Tools Menu insertion — appears when a PCB doc is active
+Insertion _MNPCB_InteractiveBom10 TargetID='MNPCB_Tools10' InsertType=Before RefID0='MNPCB_Tools100'
+    Separator MNPCB_IBom_Separator End
+End
+Insertion _MNPCB_InteractiveBom20 TargetID='MNPCB_Tools10' InsertType=Before RefID0='MNPCB_Tools100'
+    Link MNPCB_IBom_Run PLID='InteractiveBomPlug:InteractiveBomRun' End
+End
+
+// SCH Tools Menu insertion — also available from schematics
+Insertion _MNSCH_InteractiveBom10 TargetID='MNSchematic_Tools10' InsertType=Before RefID0='MNSchematic_Tools170'
+    Separator MNSCH_IBom_Separator End
+End
+Insertion _MNSCH_InteractiveBom20 TargetID='MNSchematic_Tools10' InsertType=Before RefID0='MNSchematic_Tools170'
+    Link MNSCH_IBom_Run PLID='InteractiveBomPlug:InteractiveBomRun' End
+End

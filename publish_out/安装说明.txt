@@ -1,0 +1,90 @@
+InteractiveHtmlBom for Altium Designer — 安装说明
+=====================================================
+
+版本: 1.0
+适用: Altium Designer 26
+一、部署插件
+------------------------------------------------------
+将本目录下所有文件和文件夹复制到 AD 扩展目录:
+
+    C:\ProgramData\Altium\Altium Designer {5EFABEE3-5135-4B46-9D01-81680565297B}\Extensions\InteractiveBomPlug\
+
+如果目标文件夹已存在，建议先清空再复制。
+
+注意: 如果 AD 正在运行，复制前请先关闭 AD，否则 DLL 文件会被锁定。
+
+二、手动注册（AD 未自动识别时使用）
+------------------------------------------------------
+正常情况下 AD 启动时会自动发现扩展。如果安装后 AD 中没有出现插件，
+需要手动在扩展注册文件中添加条目。
+
+1. 找到注册文件（不同 AD 版本的 GUID 不同，请按实际情况选择）:
+
+    C:\ProgramData\Altium\Altium Designer {5EFABEE3-5135-4B46-9D01-81680565297B}\ExtensionsRegistry.xml
+    或
+    C:\ProgramData\Altium\Altium Designer {08BC8A67-180A-4240-B39B-AF5998437998}\ExtensionsRegistry.xml
+
+2. 用文本编辑器打开 ExtensionsRegistry.xml，在 <Extensions> 与 </Extensions>
+   标签之间添加以下条目:
+
+    <Item HRID="InteractiveBomPlug" Guid="5EFABEE3-5135-4B46-9D01-81680565297B">
+       <Path>C:\ProgramData\Altium\Altium Designer {5EFABEE3-5135-4B46-9D01-81680565297B}\Extensions\InteractiveBomPlug</Path>
+       <Status>0</Status>
+       <VaultGuid></VaultGuid>
+       <CreatedBy>Altium, Inc.</CreatedBy>
+       <CategoryGuid>793A1F67-0B22-4E01-A5DE-3176A1E8C60D</CategoryGuid>
+       <CategoryName></CategoryName>
+       <ReadMe></ReadMe>
+       <Help></Help>
+       <Requirements></Requirements>
+       <Title>InteractiveBomPlug</Title>
+       <ShortDescription>Interactive HTML BOM Generator</ShortDescription>
+       <LongDescription>Generates interactive HTML Bill of Materials from PCB designs</LongDescription>
+       <SmallImage></SmallImage>
+       <LargeImage></LargeImage>
+       <Version>1.0.0.0</Version>
+       <VersionGuid>7042BC82-F870-462D-86AF-B158AC75C490</VersionGuid>
+       <ReleasedDate>45495.4140277778</ReleasedDate>
+       <ReleaseNotes></ReleaseNotes>
+       <DateInstalled>45838.7675816088</DateInstalled>
+       <PlatformVersions>
+         <DXP BuildNumber="1.0.16.41"/>
+         <EDP BuildNumber="10.0.16.41"/>
+         <MaxDXP BuildNumber="0.0.0.0"/>
+         <MaxEDP BuildNumber="0.0.0.0"/>
+       </PlatformVersions>
+     </Item>
+
+   注意: <Path> 中的路径必须与实际部署目录一致。
+
+3. 保存文件，重启 Altium Designer。
+
+三、启动 AD 并验证
+------------------------------------------------------
+1. 启动 Altium Designer
+2. 打开一个 PCB 文档
+3. 在菜单栏 "工具(Tools)" 下拉中找到 "InteractiveBomPlug" 命令
+4. 点击打开配置对话框
+5. 点击 "Generate BOM" 生成交互式 BOM
+
+四、卸载
+------------------------------------------------------
+删除以下目录即可:
+
+    C:\ProgramData\Altium\Altium Designer {5EFABEE3-5135-4B46-9D01-81680565297B}\Extensions\InteractiveBomPlug\
+
+五、自定义样式
+------------------------------------------------------
+生成的 HTML 支持用户自定义，在插件目录的 web\user-file-examples\ 下有示例文件:
+
+    user.css         — 自定义 CSS 样式
+    user.js          — 自定义 JavaScript
+    userheader.html  — 自定义页头 HTML
+    userfooter.html  — 自定义页脚 HTML
+
+将这些文件放到 PCB 文件同目录下（或用户目录），插件生成时会自动嵌入。
+
+六、已知问题
+------------------------------------------------------
+- PCB 文字使用 Canvas 字体渲染（非描边字体），因 AD API 不提供 stroke font 数据
+- 部分 AD 特有绘图类型由前端 try-catch 容错处理，不影响使用
